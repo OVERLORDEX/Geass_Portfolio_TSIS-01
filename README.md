@@ -47,7 +47,6 @@ The project combines an Imperial Anime Terminal visual identity with responsive 
 | 02_Source | Website source code, documentation and available development snapshots |
 | 03_AI_Evidence.pdf | AI interactions and engineering decisions |
 | 04_Demo.txt | Deployment information and release identification |
-| TSIS_01_Screenshots.pdf | Supplementary visual development evidence |
 
 ## Development Milestones
 
