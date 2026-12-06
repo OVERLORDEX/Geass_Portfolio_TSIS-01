@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor V as Visitor
+    participant UI as Website Interface
+    participant LM as Language Manager
+    participant TD as Translation Data
+    participant LS as Local Storage
+
+    V->>UI: Open website
+    UI->>LM: Initialize language
+    LM->>LS: Read saved preference
+
+    alt Saved preference is available
+        LS-->>LM: Saved language
+    else Preference is unavailable
+        LM->>LM: Use default language
+    end
+
+    LM->>TD: Request localized content
+    TD-->>LM: Translation values
+    LM-->>UI: Render localized interface
+    UI-->>V: Display website
+
+    V->>UI: Select KZ, RU or EN
+    UI->>LM: Request language change
+    LM->>TD: Load selected language
+    TD-->>LM: Localized content
+
+    opt Local storage is available
+        LM->>LS: Save language preference
+    end
+
+    LM-->>UI: Update content and metadata
+    UI-->>V: Display selected language

@@ -1,0 +1,49 @@
+@startuml
+
+title Beyond the Code - Component Diagram
+
+skinparam componentStyle uml2
+skinparam shadowing false
+
+actor Visitor
+
+node "Web Browser" {
+
+    package "Personal Portfolio" {
+
+        component "User Interface" as UI
+        component "Navigation Manager" as NAV
+        component "Language Manager" as LANG
+        component "Theme Manager" as THEME
+        component "Motion Manager" as MOTION
+        component "Terminal Engine" as TERM
+        component "Translation Data" as DATA
+        component "Static Assets" as ASSETS
+    }
+
+    database "Browser Local Storage" as STORAGE
+}
+
+node "InfinityFree Hosting" as HOST {
+    artifact "Static Website Release" as RELEASE
+}
+
+Visitor --> UI : Interact
+
+UI --> NAV
+UI --> LANG
+UI --> THEME
+UI --> MOTION
+UI --> TERM
+UI --> ASSETS
+
+LANG --> DATA
+TERM --> DATA
+
+LANG --> STORAGE
+THEME --> STORAGE
+MOTION --> STORAGE
+
+RELEASE ..> UI : Served via HTTPS
+
+@enduml

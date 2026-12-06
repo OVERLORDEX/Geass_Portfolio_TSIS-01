@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Beyond the Code — My Digital Journey. Portfolio of Amir Zhakyp, Information Systems student at KBTU." />
+  <title>Beyond the Code — Personal Portfolio</title>
+  <script>
+    // Pre-paint preference read: prevents a flash of the wrong theme/motion.
+    (function () {
+      try {
+        var t = localStorage.getItem('btc-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        var m = localStorage.getItem('btc-motion');
+        if (m === 'reduced') {
+          document.documentElement.setAttribute('data-motion', 'reduced');
+        }
+      } catch (e) { /* storage unavailable: defaults apply */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
+  <div class="energy-ambient" aria-hidden="true"></div>
+
+  <div class="page-frame" aria-hidden="true">
+    <div class="frame-corner frame-tl"></div>
+    <div class="frame-corner frame-tr"></div>
+    <div class="frame-corner frame-bl"></div>
+    <div class="frame-corner frame-br"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <svg class="brand-mark" viewBox="0 0 46 32" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="brandIrisCrimson" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#1a0510"/>
+            <stop offset="55%" stop-color="#8b0021"/>
+            <stop offset="100%" stop-color="#e0506e"/>
+          </radialGradient>
+          <radialGradient id="brandIrisBlue" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#04101c"/>
+            <stop offset="55%" stop-color="#0c4a70"/>
+            <stop offset="100%" stop-color="#5fd0f5"/>
+          </radialGradient>
+          <radialGradient id="brandIrisAmber" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#150e04"/>
+            <stop offset="55%" stop-color="#8a6508"/>
+            <stop offset="100%" stop-color="#e8c15a"/>
+          </radialGradient>
+        </defs>
+        <path class="brand-eye-inner" d="M2 16 Q12 5.5 23 7 Q34 5.5 44 16 Q34 26.5 23 25 Q12 26.5 2 16 Z"/>
+        <g class="brand-iris">
+          <circle class="brand-iris-core" cx="23" cy="16" r="9"/>
+          <circle class="brand-iris-ring" cx="23" cy="16" r="6.6"/>
+          <path class="brand-sigil" d="M23 7.8 C21.6 11 19 9.8 16 10.8 C18.2 13.6 19.6 14.8 19.2 16.6 C20.9 15.9 21.7 16.3 22.3 17.4 L23 23.8 L23.7 17.4 C24.3 16.3 25.1 15.9 26.8 16.6 C26.4 14.8 27.8 13.6 30 10.8 C27 9.8 24.4 11 23 7.8 Z"/>
+        </g>
+        <path class="brand-eye-outline" d="M2 16 Q12 5.5 23 7 Q34 5.5 44 16 Q34 26.5 23 25 Q12 26.5 2 16 Z"/>
+      </svg>
+      <span class="brand-text" data-i18n="brand">Beyond the Code</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+        <li><a href="#hobbies" data-i18n="nav.hobbies">Hobbies</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="#future" data-i18n="nav.future">Future</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="controls.lang">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang="kz" aria-pressed="false">KZ</button>
+      </div>
+
+      <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false" data-i18n-aria="controls.theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+        </svg>
+      </button>
+
+      <button type="button" id="motion-toggle" class="icon-btn" aria-pressed="false" data-i18n-aria="controls.motion">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 12h.01M8 8v8M12 5v14M16 8v8M20 12h.01" />
+        </svg>
+      </button>
+
+      <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="controls.menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO / HOME ============ -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <svg class="rings rings-hero" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <circle cx="300" cy="300" r="120" /><circle cx="300" cy="300" r="180" />
+        <circle cx="300" cy="300" r="240" /><circle cx="300" cy="300" r="296" />
+      </svg>
+
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="hero-badge" data-i18n="hero.badge">Information Systems · KBTU</p>
+          <p class="hero-name" data-i18n="hero.name">Amir Zhakyp</p>
+          <h1 id="hero-title">
+            <span class="hero-title-line" data-i18n="hero.title.a">Beyond the Code</span>
+            <span class="hero-title-sub" data-i18n="hero.title.b">My Digital Journey</span>
+          </h1>
+          <p class="hero-roles" data-i18n="hero.roles">Student • Developer • Lifelong Learner</p>
+          <p class="hero-tagline" data-i18n="hero.motto">Creating my own era of code.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.primary">Open the Project Archive</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta.secondary">Contact Me</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Portfolio statistics">
+            <div class="stat">
+              <dd class="stat-num">7</dd>
+              <dt class="stat-label" data-i18n="stats.projects">Listed projects</dt>
+            </div>
+            <div class="stat">
+              <dd class="stat-num">7</dd>
+              <dt class="stat-label" data-i18n="stats.subjects">Completed subjects</dt>
+            </div>
+            <div class="stat">
+              <dd class="stat-num">3</dd>
+              <dt class="stat-label" data-i18n="stats.languages">Supported languages</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" id="eye-visual">
+          <svg class="eye-sigil" id="eye-sigil" viewBox="0 0 400 320" role="img" data-i18n-aria="hero.eye.alt" aria-label="Original crimson imperial eye sigil with rotating golden rings">
+            <defs>
+              <radialGradient id="imperialIris">
+                <stop offset="0%" stop-color="#09090F"/>
+                <stop offset="45%" stop-color="#590D24"/>
+                <stop offset="80%" stop-color="#BE123C"/>
+                <stop offset="100%" stop-color="#E0506E"/>
+              </radialGradient>
+              <radialGradient id="imperialIrisBlue">
+                <stop offset="0%" stop-color="#050B14"/>
+                <stop offset="45%" stop-color="#0C3A5E"/>
+                <stop offset="80%" stop-color="#0284C7"/>
+                <stop offset="100%" stop-color="#5FD0F5"/>
+              </radialGradient>
+              <radialGradient id="imperialIrisAmber">
+                <stop offset="0%" stop-color="#150E04"/>
+                <stop offset="45%" stop-color="#6B4A0E"/>
+                <stop offset="80%" stop-color="#B8860B"/>
+                <stop offset="100%" stop-color="#E8C15A"/>
+              </radialGradient>
+              <linearGradient id="imperialGold">
+                <stop stop-color="#876321"/>
+                <stop offset="50%" stop-color="#FFF0B9"/>
+                <stop offset="100%" stop-color="#D4AF37"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(200 156)">
+              <g class="imperial-orbit-outer">
+                <circle r="139" fill="none" stroke="#D4AF37" stroke-dasharray="2 6"/>
+                <circle r="125" fill="none" stroke="url(#imperialGold)" stroke-width="1.5"/>
+                <circle r="116" fill="none" stroke="#D4AF37" stroke-dasharray="38 12 8 12"/>
+                <path d="M0 -145 L6 -133 L0 -127 L-6 -133Z M0 145 L6 133 L0 127 L-6 133Z M145 0 L133 6 L127 0 L133 -6Z M-145 0 L-133 6 L-127 0 L-133 -6Z" fill="#D4AF37"/>
+              </g>
+              <g class="imperial-orbit-inner">
+                <circle r="103" fill="none" stroke="#38BDF8" stroke-dasharray="55 22 12 22"/>
+                <circle r="96" fill="none" stroke="#38BDF8" opacity=".4" stroke-dasharray="2 4"/>
+              </g>
+              <path class="eye-contour" d="M-162 0 Q-70 -92 0 -72 Q70 -92 162 0 Q70 92 0 72 Q-70 92 -162 0Z" fill="#180B17" stroke="url(#imperialGold)" stroke-width="2.5"/>
+              <g class="imperial-iris">
+                <circle class="iris-core" r="68" fill="url(#imperialIris)" stroke="#C21C3E" stroke-width="2"/>
+                <circle r="58" fill="none" stroke="#F5E6B8" stroke-width=".8"/>
+                <circle r="48" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+                <circle r="38" fill="none" stroke="#D4AF37"/>
+                <circle r="62" fill="none" stroke="#FFCF83" stroke-dasharray="1 7" stroke-width="3"/>
+                <g class="iris-radial" stroke="#D4AF37" stroke-width="0.8" opacity="0.45">
+                  <path d="M0 -64 L0 -42"/>
+                  <path d="M32 -55.4 L21 -42"/>
+                  <path d="M55.4 -32 L42 -21"/>
+                  <path d="M64 0 L42 0"/>
+                  <path d="M55.4 32 L42 21"/>
+                  <path d="M32 55.4 L21 42"/>
+                  <path d="M0 64 L0 42"/>
+                  <path d="M-32 55.4 L-21 42"/>
+                  <path d="M-55.4 32 L-42 21"/>
+                  <path d="M-64 0 L-42 0"/>
+                  <path d="M-55.4 -32 L-42 -21"/>
+                  <path d="M-32 -55.4 L-21 -42"/>
+                </g>
+                <g class="iris-radial iris-radial-fine" stroke="#E8C15A" stroke-width="0.5" opacity="0.3">
+                  <path d="M16 -61.7 L10.7 -43"/>
+                  <path d="M45.3 -45.3 L30.4 -30.4"/>
+                  <path d="M61.7 -16 L43 -10.7"/>
+                  <path d="M61.7 16 L43 10.7"/>
+                  <path d="M45.3 45.3 L30.4 30.4"/>
+                  <path d="M16 61.7 L10.7 43"/>
+                  <path d="M-16 61.7 L-10.7 43"/>
+                  <path d="M-45.3 45.3 L-30.4 30.4"/>
+                  <path d="M-61.7 16 L-43 10.7"/>
+                  <path d="M-61.7 -16 L-43 -10.7"/>
+                  <path d="M-45.3 -45.3 L-30.4 -30.4"/>
+                  <path d="M-16 -61.7 L-10.7 -43"/>
+                </g>
+                <g class="imperial-emblem-rot">
+                  <path class="imperial-emblem" d="M0 -45 L-9 -14 L-39 -26 L-22 -3 L-39 26 L-9 14 L0 45 L9 14 L39 26 L22 -3 L39 -26 L9 -14Z"/>
+                </g>
+                <g id="eye-pupil-group">
+                  <circle r="11" fill="#08080D" stroke="#D4AF37"/>
+                  <ellipse cx="-20" cy="-24" rx="7" ry="3" fill="#FFFFFF" opacity=".5"/>
+                </g>
+              </g>
+              <path d="M-29 -136 L-17 -124 L0 -145 L17 -124 L29 -136 L23 -113 H-23Z" fill="#08080D" stroke="url(#imperialGold)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <div class="eye-modes" role="group" data-i18n-aria="eye.modes.aria" aria-label="Eye energy state">
+            <button type="button" class="eye-mode-btn" data-mode="crimson" aria-pressed="true" data-i18n="eye.mode.crimson">Crimson Awakening</button>
+            <button type="button" class="eye-mode-btn" data-mode="limitless" aria-pressed="false" data-i18n="eye.mode.limitless">Limitless Energy</button>
+            <button type="button" class="eye-mode-btn" data-mode="dominion" aria-pressed="false" data-i18n="eye.mode.dominion">Royal Dominion</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal card -->
+      <div class="terminal-card reveal" id="terminal" role="region" data-i18n-aria="terminal.aria">
+        <div class="terminal-bar">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-title" data-i18n="terminal.title">amir@kbtu:~ — portfolio terminal</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+          <div class="terminal-input-row">
+            <label class="terminal-prompt" for="terminal-input" data-i18n="terminal.prompt">guest@beyond-the-code:~$</label>
+            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" data-i18n-ph="terminal.placeholder" placeholder="type 'help'" />
+          </div>
+          <div class="terminal-quick" role="group" data-i18n-aria="terminal.quick" aria-label="Quick commands">
+            <button type="button" class="quick-btn" data-cmd="help">help</button>
+            <button type="button" class="quick-btn" data-cmd="about">about</button>
+            <button type="button" class="quick-btn" data-cmd="skills">skills</button>
+            <button type="button" class="quick-btn" data-cmd="projects">projects</button>
+            <button type="button" class="quick-btn" data-cmd="education">education</button>
+            <button type="button" class="quick-btn" data-cmd="motto">motto</button>
+            <button type="button" class="quick-btn" data-cmd="status">status</button>
+            <button type="button" class="quick-btn" data-cmd="theme">theme</button>
+            <button type="button" class="quick-btn" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENTO GRID OF SECTIONS ============ -->
+    <div class="bento">
+
+      <section id="about" class="bento-tile span-7 reveal" aria-labelledby="about-title">
+        <p class="chapter-label" data-i18n="chapter.about">Chapter I — The Origin</p>
+        <h2 id="about-title" data-i18n="about.title">About Me</h2>
+        <p data-i18n="about.p1">
+          I am Amir Zhakyp, a student of Information Systems. I study how software is built from the
+          first line of code to the last query of a database, and I enjoy turning ideas into programs
+          that actually run.
+        </p>
+        <p data-i18n="about.p2">
+          This portfolio is my digital journey — engineered with AI-assisted development tools under
+          my direction, in plain HTML, CSS and JavaScript. It collects the subjects I have completed,
+          the skills I am sharpening and the direction I am heading.
+        </p>
+        <dl class="fact-list">
+          <div class="fact"><dt data-i18n="about.fact.name.label">Name</dt><dd data-i18n="about.fact.name.value">Amir Zhakyp</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.major.label">Major</dt><dd data-i18n="about.fact.major.value">Information Systems</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.university.label">University</dt><dd data-i18n="about.fact.university.value">KBTU</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.status.label">Status</dt><dd data-i18n="about.fact.status.value">Bachelor's student</dd></div>
+        </dl>
+      </section>
+
+      <section id="education" class="bento-tile span-5 reveal" aria-labelledby="education-title">
+        <p class="chapter-label" data-i18n="chapter.academy">Chapter II — The Academy</p>
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+        <article class="timeline-item edu-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <h3 data-i18n="education.degree">Bachelor's Degree — Information Systems</h3>
+          <p class="timeline-place" data-i18n="education.school">KBTU (Kazakh-British Technical University)</p>
+          <p data-i18n="education.desc">
+            Currently pursuing a Bachelor's degree at KBTU, focused on programming, databases,
+            networks and the engineering of reliable information systems.
+          </p>
+          <p class="status-chip" data-i18n="education.status">In progress</p>
+        </article>
+      </section>
+
+      <section id="subjects" class="bento-tile span-6 reveal" aria-labelledby="subjects-title">
+        <p class="chapter-label" data-i18n="chapter.academy">Chapter II — The Academy</p>
+        <h2 id="subjects-title" data-i18n="subjects.title">Completed Subjects</h2>
+        <ul class="subjects-grid">
+          <li>
+            <span class="subject-name" data-i18n="subjects.s1">Algorithms and Data Structures</span>
+            <span class="subject-desc" data-i18n="subjects.s1.desc">Algorithmic problem solving and data structures.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s2">IT Infrastructure and Computer Networks</span>
+            <span class="subject-desc" data-i18n="subjects.s2.desc">Infrastructure and networking fundamentals.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s3">Object-Oriented Programming and Design</span>
+            <span class="subject-desc" data-i18n="subjects.s3.desc">Object-oriented concepts and software design.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s4">Web Development</span>
+            <span class="subject-desc" data-i18n="subjects.s4.desc">Web application development fundamentals.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s5">Programming Principles I</span>
+            <span class="subject-desc" data-i18n="subjects.s5.desc">Foundational programming concepts.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s6">Programming Principles II</span>
+            <span class="subject-desc" data-i18n="subjects.s6.desc">Further programming concepts and problem solving.</span>
+          </li>
+          <li>
+            <span class="subject-name" data-i18n="subjects.s7">Information Theory</span>
+            <span class="subject-desc" data-i18n="subjects.s7.desc">Fundamental concepts of information representation and measurement.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="skills" class="bento-tile span-6 reveal" aria-labelledby="skills-title">
+        <p class="chapter-label" data-i18n="chapter.arsenal">Chapter III — The Arsenal</p>
+        <h2 id="skills-title" data-i18n="skills.title">Technical Skills</h2>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <div class="skill-header">
+              <svg class="skill-icon skill-icon-cpp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <path d="M9 6 L4 12 L9 18" /><path d="M15 6 L20 12 L15 18" />
+              </svg>
+              <h3 data-i18n="skills.s1.name">C++</h3>
+            </div>
+            <p data-i18n="skills.s1.desc">Algorithms, data structures and low-level problem solving.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-header">
+              <svg class="skill-icon skill-icon-python" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <path d="M12 3 L19 7 V15 L12 19 L5 15 V7 Z" /><path d="M12 3 V11 M12 11 L19 15 M12 11 L5 15" />
+              </svg>
+              <h3 data-i18n="skills.s2.name">Python</h3>
+            </div>
+            <p data-i18n="skills.s2.desc">Scripting, game prototypes and practical utilities.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-header">
+              <svg class="skill-icon skill-icon-pg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 4 16 4 16 0V5" /><path d="M4 12c0 4 16 4 16 0" />
+              </svg>
+              <h3 data-i18n="skills.s3.name">PostgreSQL</h3>
+            </div>
+            <p data-i18n="skills.s3.desc">Relational design, queries and database management.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-header">
+              <svg class="skill-icon skill-icon-java" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="7" y="3" width="10" height="18" rx="2" /><path d="M10 7 h4 M10 11 h4 M10 15 h3" />
+              </svg>
+              <h3 data-i18n="skills.s4.name">Java</h3>
+            </div>
+            <p data-i18n="skills.s4.desc">Used in the INTRANET university project — object-oriented design and console development.</p>
+          </article>
+          <article class="skill-card skill-card-wide">
+            <div class="skill-header">
+              <svg class="skill-icon skill-icon-sql" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="4" /><rect x="3" y="10" width="18" height="4" /><rect x="3" y="15" width="18" height="4" /><path d="M7 7 h.01 M7 12 h.01 M7 17 h.01" />
+              </svg>
+              <h3 data-i18n="skills.s5.name">SQL</h3>
+            </div>
+            <p data-i18n="skills.s5.desc">Modelling data and asking precise questions of it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="bento-tile span-12 reveal" aria-labelledby="projects-title">
+        <p class="chapter-label" data-i18n="chapter.archive">Chapter IV — The Archive</p>
+        <h2 id="projects-title" data-i18n="projects.title">Project Archive</h2>
+        <p class="projects-note" data-i18n="projects.note">Card artwork is original decoration, not screenshots. Descriptions state only what each project is.</p>
+
+        <div class="project-filters" role="group" data-i18n-aria="projects.filters.aria" aria-label="Project filters">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">All</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web</button>
+          <button type="button" class="filter-btn" data-filter="java" aria-pressed="false" data-i18n="projects.filter.java">Java</button>
+          <button type="button" class="filter-btn" data-filter="games" aria-pressed="false" data-i18n="projects.filter.games">Games</button>
+          <button type="button" class="filter-btn" data-filter="database" aria-pressed="false" data-i18n="projects.filter.database">Database</button>
+          <button type="button" class="filter-btn" data-filter="algorithms" aria-pressed="false" data-i18n="projects.filter.algorithms">Algorithms</button>
+        </div>
+
+        <div class="archive-grid" id="archive-grid">
+          <article class="project-card featured" data-category="web">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <rect x="8" y="10" width="104" height="52" rx="8" class="art-frame" />
+              <path d="M8 24 h104" class="art-line" />
+              <circle cx="20" cy="17" r="2.4" class="art-dot" /><circle cx="29" cy="17" r="2.4" class="art-dot" />
+              <rect x="16" y="30" width="40" height="24" rx="3" class="art-product" />
+              <circle cx="36" cy="38" r="6" class="art-dot" />
+              <path d="M22 48 l7 -8 5 6 6 -9 6 8" class="art-line" />
+              <rect x="62" y="30" width="42" height="10" rx="5" class="art-searchbar" />
+              <circle cx="70" cy="35" r="2.4" class="art-dot" />
+              <path d="M98 32 l3 3 3 -3" class="art-line" />
+              <rect x="62" y="44" width="20" height="10" rx="3" class="art-product" />
+              <rect x="86" y="44" width="18" height="10" rx="3" class="art-product" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">01</p>
+              <h3 data-i18n="projects.f1.name">UniTrade Web App</h3>
+              <p class="project-tech" data-i18n="projects.f1.tech">Web application</p>
+              <p data-i18n="projects.f1.desc">A modern student marketplace web application designed to help university students buy, sell and exchange items in a simple, safe and organized way.</p>
+            </div>
+          </article>
+
+          <article class="project-card featured" data-category="java">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <rect x="10" y="10" width="100" height="52" rx="6" class="art-frame" />
+              <path d="M10 22 h100" class="art-line" />
+              <circle cx="19" cy="16" r="2" class="art-dot" /><circle cx="26" cy="16" r="2" class="art-dot" />
+              <path d="M16 28 h34 v16 h-34 z" class="art-classbox" />
+              <path d="M16 33 h34" class="art-line" />
+              <path d="M20 39 h26" class="art-lines" />
+              <path d="M50 36 h18" class="art-inherit" />
+              <path d="M68 36 l-5 -3 v6 z" class="art-arrow" />
+              <path d="M68 28 h34 v16 h-34 z" class="art-classbox" />
+              <path d="M68 33 h34" class="art-line" />
+              <path d="M72 39 h26" class="art-lines" />
+              <path d="M68 50 h34" class="art-lines" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">02</p>
+              <h3 data-i18n="projects.f2.name">University System INTRANET</h3>
+              <p class="project-tech" data-i18n="projects.f2.tech">Java · Object-Oriented Programming</p>
+              <p data-i18n="projects.f2.desc">A console-based university management system developed in Java using Object-Oriented Programming principles and design patterns.</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="games">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <rect x="30" y="12" width="60" height="48" rx="4" class="art-frame" />
+              <path d="M40 12 v48 M50 12 v48 M60 12 v48 M70 12 v48 M80 12 v48 M30 24 h60 M30 36 h60 M30 48 h60" class="art-gridlines" />
+              <path d="M44 54 h10 v-10 h10 v-10 h10" class="art-snake" />
+              <circle cx="74" cy="34" r="3" class="art-food" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">03</p>
+              <h3 data-i18n="projects.p1.name">Pygame Snake Game</h3>
+              <p class="project-tech" data-i18n="projects.p1.tech">Python · Pygame</p>
+              <details>
+                <summary data-i18n="projects.details">Description</summary>
+                <p data-i18n="projects.p1.desc">A classic snake game built with Pygame: game loop, collision logic and score tracking.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="games">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <path d="M46 8 L74 8 L86 64 L34 64 Z" class="art-road" />
+              <path d="M60 12 v6 M60 24 v6 M60 36 v6 M60 48 v6 M60 60 v2" class="art-lane" />
+              <rect x="53" y="18" width="14" height="9" rx="2.5" class="art-car" />
+              <rect x="52" y="44" width="16" height="10" rx="2.5" class="art-car2" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">04</p>
+              <h3 data-i18n="projects.p2.name">Pygame Car Game</h3>
+              <p class="project-tech" data-i18n="projects.p2.tech">Python · Pygame</p>
+              <details>
+                <summary data-i18n="projects.details">Description</summary>
+                <p data-i18n="projects.p2.desc">A driving game prototype with player-controlled movement and obstacle avoidance.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="database">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <ellipse cx="46" cy="20" rx="24" ry="8" class="art-cyl-top" />
+              <path d="M22 20 v30 c0 4.5 48 4.5 48 0 v-30" class="art-cyl" />
+              <path d="M22 33 c0 4.5 48 4.5 48 0" class="art-cyl" />
+              <path d="M22 45 c0 4.5 48 4.5 48 0" class="art-cyl" />
+              <rect x="74" y="30" width="34" height="12" rx="6" class="art-searchbar" />
+              <circle cx="83" cy="36" r="3" class="art-search" />
+              <path d="M86 39 l6 6" class="art-line" />
+              <circle cx="36" cy="26" r="2" class="art-record" />
+              <circle cx="44" cy="26" r="2" class="art-record" />
+              <circle cx="52" cy="26" r="2" class="art-record" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">05</p>
+              <h3 data-i18n="projects.p3.name">Python/PostgreSQL PhoneBook</h3>
+              <p class="project-tech" data-i18n="projects.p3.tech">Python · PostgreSQL</p>
+              <details>
+                <summary data-i18n="projects.details">Description</summary>
+                <p data-i18n="projects.p3.desc">A console phone book application storing contacts in a PostgreSQL database.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="database">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <rect x="16" y="22" width="26" height="14" rx="2" class="art-entity" />
+              <rect x="16" y="46" width="26" height="14" rx="2" class="art-entity" />
+              <rect x="78" y="22" width="26" height="14" rx="2" class="art-entity" />
+              <rect x="78" y="46" width="26" height="14" rx="2" class="art-entity" />
+              <path d="M42 29 h14 l10 16 h12" class="art-rel" />
+              <path d="M42 53 h14 l10 -16 h12" class="art-rel2" />
+              <text x="62" y="26" class="art-reltext">1</text>
+              <text x="62" y="58" class="art-reltext">N</text>
+            </svg>
+            <div class="project-body">
+              <p class="project-num">06</p>
+              <h3 data-i18n="projects.p4.name">Database Design</h3>
+              <p class="project-tech" data-i18n="projects.p4.tech">SQL · Data modelling</p>
+              <details>
+                <summary data-i18n="projects.details">Description</summary>
+                <p data-i18n="projects.p4.desc">Designing a relational schema from requirements to normalized tables and queries.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="algorithms">
+            <svg class="project-art" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
+              <circle cx="28" cy="52" r="5" class="art-node" />
+              <circle cx="50" cy="30" r="5" class="art-node" />
+              <circle cx="74" cy="42" r="5" class="art-node" />
+              <circle cx="94" cy="20" r="5" class="art-node" />
+              <path d="M28 52 L50 30 L74 42 L94 20" class="art-edge" />
+              <rect x="14" y="60" width="10" height="8" class="art-bar" />
+              <rect x="28" y="52" width="10" height="16" class="art-bar" />
+              <rect x="42" y="56" width="10" height="12" class="art-bar" />
+              <rect x="56" y="46" width="10" height="22" class="art-bar" />
+            </svg>
+            <div class="project-body">
+              <p class="project-num">07</p>
+              <h3 data-i18n="projects.p5.name">C++ Algorithms</h3>
+              <p class="project-tech" data-i18n="projects.p5.tech">C++</p>
+              <details>
+                <summary data-i18n="projects.details">Description</summary>
+                <p data-i18n="projects.p5.desc">A collection of algorithms implemented in C++ during coursework and practice.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <p class="archive-empty" id="archive-empty" data-i18n="projects.empty" hidden>No projects match this filter yet.</p>
+      </section>
+
+      <section id="achievements" class="bento-tile span-4 reveal" aria-labelledby="achievements-title">
+        <p class="chapter-label" data-i18n="chapter.legacy">Chapter V — The Legacy</p>
+        <h2 id="achievements-title" data-i18n="achievements.title">Achievements</h2>
+        <article class="achievement-certificate">
+          <svg class="cert-ornament" viewBox="0 0 200 40" aria-hidden="true" focusable="false">
+            <path d="M10 20 h60" class="co-line" />
+            <path d="M100 6 L108 20 L100 34 L92 20 Z" class="co-diamond" />
+            <path d="M100 12 V28" class="co-inner" />
+            <path d="M130 20 h60" class="co-line" />
+          </svg>
+          <h3 data-i18n="achievements.a1.name">White Hacker Certificate</h3>
+          <p class="timeline-place" data-i18n="achievements.a1.issuer">Stepik</p>
+          <p data-i18n="achievements.a1.desc">Certificate earned on the Stepik platform, reflecting work in practical security fundamentals.</p>
+        </article>
+      </section>
+
+      <section id="hobbies" class="bento-tile span-4 reveal" aria-labelledby="hobbies-title">
+        <p class="chapter-label" data-i18n="chapter.beyond">Chapter VI — Beyond the Code</p>
+        <h2 id="hobbies-title" data-i18n="hobbies.title">Hobbies</h2>
+        <ul class="interest-cards">
+          <li class="interest-card">
+            <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false" class="interest-art">
+              <rect x="4" y="4" width="40" height="24" rx="2" class="ia-frame" />
+              <path d="M12 4 v16 M20 4 v16 M28 4 v16 M36 4 v16" class="ia-line" />
+              <rect x="7" y="20" width="4" height="8" class="ia-key" />
+              <rect x="15" y="20" width="4" height="8" class="ia-key" />
+              <rect x="23" y="20" width="4" height="8" class="ia-key" />
+              <rect x="31" y="20" width="4" height="8" class="ia-key" />
+            </svg>
+            <span data-i18n="hobbies.h1">Piano</span>
+          </li>
+          <li class="interest-card">
+            <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false" class="interest-art">
+              <rect x="6" y="8" width="36" height="18" rx="9" class="ia-frame" />
+              <circle cx="15" cy="17" r="3.5" class="ia-dot" />
+              <circle cx="33" cy="17" r="3.5" class="ia-dot" />
+              <path d="M22 14 v6 M19 17 h6" class="ia-line" />
+              <circle cx="29" cy="13" r="1" class="ia-dot" />
+            </svg>
+            <span data-i18n="hobbies.h2">Video games</span>
+          </li>
+          <li class="interest-card">
+            <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false" class="interest-art">
+              <path d="M10 6 h14 v22 h-14 z" class="ia-frame" />
+              <path d="M38 6 h-14 v22 h14 z" class="ia-frame" />
+              <path d="M24 6 v22" class="ia-line" />
+              <path d="M14 12 h6 M14 17 h6 M28 12 h6 M28 17 h6" class="ia-line" />
+            </svg>
+            <span data-i18n="hobbies.h3">Reading manhwa</span>
+          </li>
+          <li class="interest-card">
+            <svg viewBox="0 0 48 32" aria-hidden="true" focusable="false" class="interest-art">
+              <circle cx="24" cy="16" r="11" class="ia-frame" />
+              <path d="M24 5 v22 M13 16 h22" class="ia-line" />
+              <path d="M17 9 a11 11 0 0 0 0 14 M31 9 a11 11 0 0 1 0 14" class="ia-line" />
+              <circle cx="24" cy="16" r="3" class="ia-dot" />
+            </svg>
+            <span data-i18n="hobbies.h4">Watching anime</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="activities" class="bento-tile span-4 reveal" aria-labelledby="activities-title">
+        <p class="chapter-label" data-i18n="chapter.beyond">Chapter VI — Beyond the Code</p>
+        <h2 id="activities-title" data-i18n="activities.title">Extracurricular Activities</h2>
+        <div class="travel-composition">
+          <svg class="travel-art" viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+            <circle cx="48" cy="32" r="26" class="ta-orbit" />
+            <circle cx="48" cy="32" r="19" class="ta-orbit2" />
+            <path d="M48 6 v5 M48 53 v5 M22 32 h5 M69 32 h5" class="ta-tick" />
+            <path d="M48 32 L38 14 L48 24 L58 14 Z" class="ta-compass" />
+            <circle cx="48" cy="32" r="2.4" class="ta-center" />
+            <circle cx="74" cy="14" r="2" class="ta-star" />
+            <circle cx="20" cy="50" r="1.6" class="ta-star" />
+            <circle cx="70" cy="50" r="1.4" class="ta-star" />
+          </svg>
+          <p data-i18n="activities.desc">
+            Traveling — meeting new places, people and perspectives, and bringing that breadth of view
+            back into everything I build.
+          </p>
+        </div>
+      </section>
+
+      <section id="future" class="bento-tile span-12 reveal" aria-labelledby="future-title">
+        <p class="chapter-label" data-i18n="chapter.vision">Chapter VII — The Vision</p>
+        <h2 id="future-title" data-i18n="future.title">Future Plans</h2>
+        <div class="vision-composition">
+          <p class="vision-motto" data-i18n="future.motto">Creating my own era of code.</p>
+          <svg class="vision-rule" viewBox="0 0 200 12" aria-hidden="true" focusable="false">
+            <path d="M0 6 h84" class="vr-line" />
+            <path d="M100 1 L105 6 L100 11 L95 6 Z" class="vr-diamond" />
+            <path d="M116 6 h84" class="vr-line" />
+          </svg>
+          <p data-i18n="future.p1">
+            To keep growing as an engineer until the work I do defines its own direction — to create
+            my own era of coding and programming.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="bento-tile span-6 reveal" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.intro">
+          The fastest way to reach me is by email. My public code and university projects are
+          available on GitHub — feel free to explore.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:zhakyp.amir.11.04@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+            <span data-i18n="contact.email">Email</span>
+            <span class="contact-value">zhakyp.amir.11.04@gmail.com</span>
+          </a>
+          <a class="contact-link" href="https://github.com/OVERLORDEX" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="icon-fill" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/>
+            </svg>
+            <span data-i18n="contact.github">GitHub</span>
+            <span class="contact-value">github.com/OVERLORDEX</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="privacy" class="bento-tile span-6 reveal" aria-labelledby="privacy-title">
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy Statement</h2>
+        <p data-i18n="privacy.p1">
+          This is a static educational website. It is designed without registration, analytics or
+          unnecessary personal data collection, and it publishes no private contact information.
+        </p>
+        <p data-i18n="privacy.p2">
+          Your language, theme, motion and eye energy-state preferences are stored only in your own
+          browser (localStorage) and never leave your device. Technical processing related to
+          hosting this website is performed by the hosting provider and governed by that
+          provider's own privacy policy — this website itself sends no data anywhere.
+        </p>
+        <p data-i18n="privacy.p3">
+          The terminal on this page is a local simulation: commands are processed entirely in your
+          browser and no data is sent anywhere.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span data-i18n="footer.built">Built with HTML, CSS and JavaScript through AI-assisted development.</span>
+      <span data-i18n="footer.rights">© 2026 Amir Zhakyp. All rights reserved.</span>
+    </p>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-pressed="false" data-i18n-aria="controls.top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

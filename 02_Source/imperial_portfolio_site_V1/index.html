@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Beyond the Code — My Digital Journey. Personal portfolio of Amir Zhakyp, Information Systems student at KBTU." />
+  <title>Beyond the Code — My Digital Journey</title>
+  <script>
+    // Pre-paint preference read: prevents a flash of the wrong theme/motion.
+    (function () {
+      try {
+        var t = localStorage.getItem('btc-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        var m = localStorage.getItem('btc-motion');
+        if (m === 'reduced') {
+          document.documentElement.setAttribute('data-motion', 'reduced');
+        }
+      } catch (e) { /* storage unavailable: defaults apply */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <div class="page-frame" aria-hidden="true">
+    <div class="frame-corner frame-tl"></div>
+    <div class="frame-corner frame-tr"></div>
+    <div class="frame-corner frame-bl"></div>
+    <div class="frame-corner frame-br"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14" class="brand-ring" />
+        <circle cx="16" cy="16" r="9" class="brand-ring" />
+        <circle cx="16" cy="16" r="4" class="brand-pupil" />
+      </svg>
+      <span class="brand-text" data-i18n="brand">Beyond the Code</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+        <li><a href="#hobbies" data-i18n="nav.hobbies">Hobbies</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="#future" data-i18n="nav.future">Future</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="controls.lang">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang="kz" aria-pressed="false">KZ</button>
+      </div>
+
+      <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false" data-i18n-aria="controls.theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+        </svg>
+      </button>
+
+      <button type="button" id="motion-toggle" class="icon-btn" aria-pressed="false" data-i18n-aria="controls.motion">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 12h.01M8 8v8M12 5v14M16 8v8M20 12h.01" />
+        </svg>
+      </button>
+
+      <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="controls.menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO / HOME ============ -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <svg class="rings rings-hero" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <circle cx="300" cy="300" r="120" /><circle cx="300" cy="300" r="180" />
+        <circle cx="300" cy="300" r="240" /><circle cx="300" cy="300" r="296" />
+      </svg>
+
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="hero-badge" data-i18n="hero.badge">Information Systems · KBTU</p>
+          <h1 id="hero-title">
+            <span class="hero-title-line" data-i18n="hero.title.a">Beyond the Code</span>
+            <span class="hero-title-sub" data-i18n="hero.title.b">My Digital Journey</span>
+          </h1>
+          <p class="hero-tagline" data-i18n="hero.tagline">
+            A personal portfolio written in three languages — tracing one student's path through
+            algorithms, databases and the open road ahead.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.primary">View Projects</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta.secondary">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <svg class="rings rings-eye" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+            <circle cx="300" cy="300" r="140" /><circle cx="300" cy="300" r="200" />
+            <circle cx="300" cy="300" r="260" />
+          </svg>
+          <svg class="eye-motif" viewBox="0 0 320 200" role="img" data-i18n-aria="hero.eye.alt" aria-label="Original crimson eye emblem with concentric rings">
+            <defs>
+              <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c40f33" />
+                <stop offset="55%" stop-color="#8b0021" />
+                <stop offset="100%" stop-color="#3d0010" />
+              </radialGradient>
+            </defs>
+            <path class="eye-outline" d="M10 100 C 70 30, 250 30, 310 100 C 250 170, 70 170, 10 100 Z" />
+            <circle class="eye-ring-outer" cx="160" cy="100" r="78" />
+            <circle class="eye-ring" cx="160" cy="100" r="62" />
+            <circle class="eye-ring" cx="160" cy="100" r="46" />
+            <circle class="eye-iris" cx="160" cy="100" r="32" fill="url(#irisGrad)" />
+            <circle class="eye-pupil" cx="160" cy="100" r="12" />
+            <path class="eye-glint" d="M148 86 L 156 78" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Terminal card -->
+      <div class="terminal-card reveal" id="terminal" role="region" data-i18n-aria="terminal.aria">
+        <div class="terminal-bar">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <span class="terminal-title" data-i18n="terminal.title">amir@kbtu:~ — portfolio terminal</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+          <div class="terminal-input-row">
+            <label class="terminal-prompt" for="terminal-input" data-i18n="terminal.prompt">guest@beyond-the-code:~$</label>
+            <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" data-i18n-ph="terminal.placeholder" placeholder="type 'help'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENTO GRID OF SECTIONS ============ -->
+    <div class="bento">
+
+      <section id="about" class="bento-tile span-7 reveal" aria-labelledby="about-title">
+        <h2 id="about-title" data-i18n="about.title">About Me</h2>
+        <p data-i18n="about.p1">
+          I am Amir Zhakyp, a student of Information Systems. I study how software is built from the
+          first line of code to the last query of a database, and I enjoy turning ideas into programs
+          that actually run.
+        </p>
+        <p data-i18n="about.p2">
+          This page is my digital journey: the subjects I have completed, the skills I am sharpening
+          and the direction I am heading. Everything here was written by hand — plain HTML, CSS and
+          JavaScript.
+        </p>
+        <dl class="fact-list">
+          <div class="fact"><dt data-i18n="about.fact.name.label">Name</dt><dd data-i18n="about.fact.name.value">Amir Zhakyp</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.major.label">Major</dt><dd data-i18n="about.fact.major.value">Information Systems</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.university.label">University</dt><dd data-i18n="about.fact.university.value">KBTU</dd></div>
+          <div class="fact"><dt data-i18n="about.fact.status.label">Status</dt><dd data-i18n="about.fact.status.value">Bachelor's student</dd></div>
+        </dl>
+      </section>
+
+      <section id="education" class="bento-tile span-5 reveal" aria-labelledby="education-title">
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+        <article class="timeline-item">
+          <h3 data-i18n="education.degree">Bachelor's Degree — Information Systems</h3>
+          <p class="timeline-place" data-i18n="education.school">KBTU (Kazakh-British Technical University)</p>
+          <p data-i18n="education.desc">
+            Currently pursuing a Bachelor's degree at KBTU, focused on programming, databases,
+            networks and the engineering of reliable information systems.
+          </p>
+          <p class="status-chip" data-i18n="education.status">In progress</p>
+        </article>
+      </section>
+
+      <section id="subjects" class="bento-tile span-5 reveal" aria-labelledby="subjects-title">
+        <h2 id="subjects-title" data-i18n="subjects.title">Completed Subjects</h2>
+        <ul class="tag-list">
+          <li data-i18n="subjects.s1">Algorithms and Data Structures</li>
+          <li data-i18n="subjects.s2">IT Infrastructure and Computer Networks</li>
+          <li data-i18n="subjects.s3">Object-Oriented Programming and Design</li>
+          <li data-i18n="subjects.s4">Web Development</li>
+          <li data-i18n="subjects.s5">Programming Principles I</li>
+          <li data-i18n="subjects.s6">Programming Principles II</li>
+          <li data-i18n="subjects.s7">Information Theory</li>
+        </ul>
+      </section>
+
+      <section id="skills" class="bento-tile span-7 reveal" aria-labelledby="skills-title">
+        <h2 id="skills-title" data-i18n="skills.title">Technical Skills</h2>
+        <div class="skill-grid">
+          <article class="skill">
+            <h3 data-i18n="skills.s1.name">C++</h3>
+            <p data-i18n="skills.s1.desc">Algorithms, data structures and low-level problem solving.</p>
+          </article>
+          <article class="skill">
+            <h3 data-i18n="skills.s2.name">Python</h3>
+            <p data-i18n="skills.s2.desc">Scripting, game prototypes and practical utilities.</p>
+          </article>
+          <article class="skill">
+            <h3 data-i18n="skills.s3.name">PostgreSQL</h3>
+            <p data-i18n="skills.s3.desc">Relational design, queries and database management.</p>
+          </article>
+          <article class="skill">
+            <h3 data-i18n="skills.s4.name">SQL</h3>
+            <p data-i18n="skills.s4.desc">Modelling data and asking precise questions of it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="bento-tile span-7 reveal" aria-labelledby="projects-title">
+        <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+        <ul class="project-list">
+          <li class="project">
+            <h3 data-i18n="projects.p1.name">Pygame Snake Game</h3>
+            <p data-i18n="projects.p1.desc">A classic snake game built with Pygame: game loop, collision logic and score tracking.</p>
+          </li>
+          <li class="project">
+            <h3 data-i18n="projects.p2.name">Pygame Car Game</h3>
+            <p data-i18n="projects.p2.desc">A driving game prototype with player-controlled movement and obstacle avoidance.</p>
+          </li>
+          <li class="project">
+            <h3 data-i18n="projects.p3.name">Python/PostgreSQL PhoneBook</h3>
+            <p data-i18n="projects.p3.desc">A console phone book application storing contacts in a PostgreSQL database.</p>
+          </li>
+          <li class="project">
+            <h3 data-i18n="projects.p4.name">Database Design</h3>
+            <p data-i18n="projects.p4.desc">Designing a relational schema from requirements to normalized tables and queries.</p>
+          </li>
+          <li class="project">
+            <h3 data-i18n="projects.p5.name">C++ Algorithms</h3>
+            <p data-i18n="projects.p5.desc">A collection of algorithms implemented in C++ during coursework and practice.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="achievements" class="bento-tile span-5 reveal" aria-labelledby="achievements-title">
+        <h2 id="achievements-title" data-i18n="achievements.title">Achievements</h2>
+        <article class="achievement">
+          <h3 data-i18n="achievements.a1.name">White Hacker Certificate</h3>
+          <p class="timeline-place" data-i18n="achievements.a1.issuer">Stepik</p>
+          <p data-i18n="achievements.a1.desc">Certificate earned on the Stepik platform, reflecting work in practical security fundamentals.</p>
+        </article>
+      </section>
+
+      <section id="hobbies" class="bento-tile span-4 reveal" aria-labelledby="hobbies-title">
+        <h2 id="hobbies-title" data-i18n="hobbies.title">Hobbies</h2>
+        <ul class="tag-list">
+          <li data-i18n="hobbies.h1">Piano</li>
+          <li data-i18n="hobbies.h2">Video games</li>
+          <li data-i18n="hobbies.h3">Reading manhwa</li>
+          <li data-i18n="hobbies.h4">Watching anime</li>
+        </ul>
+      </section>
+
+      <section id="activities" class="bento-tile span-4 reveal" aria-labelledby="activities-title">
+        <h2 id="activities-title" data-i18n="activities.title">Extracurricular Activities</h2>
+        <p data-i18n="activities.desc">
+          Traveling — meeting new places, people and perspectives, and bringing that breadth of view
+          back into everything I build.
+        </p>
+      </section>
+
+      <section id="future" class="bento-tile span-4 reveal" aria-labelledby="future-title">
+        <h2 id="future-title" data-i18n="future.title">Future Plans</h2>
+        <p data-i18n="future.p1">
+          To keep growing as an engineer until the work I do defines its own direction — to create
+          my own era of coding and programming.
+        </p>
+        <p class="quote" data-i18n="future.quote">"I will create my own era of coding and programming."</p>
+      </section>
+
+      <section id="contact" class="bento-tile span-7 reveal" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.intro">
+          I am happy to connect. To keep personal information safe, direct contact details are not
+          published on this page — reach out through official university channels or ask for my
+          contacts directly.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label" data-i18n="contact.c1.label">Email</span>
+            <span data-i18n="contact.c1.value">Available on request</span>
+          </li>
+          <li>
+            <span class="contact-label" data-i18n="contact.c2.label">University</span>
+            <span data-i18n="contact.c2.value">KBTU student channels</span>
+          </li>
+          <li>
+            <span class="contact-label" data-i18n="contact.c3.label">GitHub</span>
+            <span data-i18n="contact.c3.value">Link available on request</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="bento-tile span-5 reveal" aria-labelledby="privacy-title">
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy Statement</h2>
+        <p data-i18n="privacy.p1">
+          This is a static educational website. It collects no personal data, uses no cookies, no
+          analytics and no tracking of any kind.
+        </p>
+        <p data-i18n="privacy.p2">
+          Your language, theme and motion preferences are stored only in your own browser
+          (localStorage) and never leave your device.
+        </p>
+        <p data-i18n="privacy.p3">
+          The terminal on this page is a local simulation: commands are processed entirely in your
+          browser and no data is sent anywhere.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span data-i18n="footer.built">Handcrafted in HTML, CSS and vanilla JavaScript.</span>
+      <span data-i18n="footer.rights">© 2026 Amir Zhakyp. All rights reserved.</span>
+    </p>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
