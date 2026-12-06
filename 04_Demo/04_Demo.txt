@@ -1,0 +1,113 @@
+SOFTWARE ENGINEERING — TSIS 01
+========================================
+
+PROJECT INFORMATION
+
+Project: Beyond the Code — My Digital Journey
+Student: Amir Zhakyp
+Major: Information Systems
+University: KBTU
+Release version: V3.5.1
+Launch date: 6 December 2026
+
+PUBLIC WEBSITE
+
+https://24b031772.freedev.app
+
+SOURCE REPOSITORY
+
+https://github.com/OVERLORDEX/Geass_Portfolio_TSIS-01
+
+WEBSITE RELEASE COMMIT
+
+99581672d169965b44a8a0de659f16dd1ce0ac55
+
+Release tag: v3.5.1 (after creation)
+Repository access: Authorized academic reviewers
+
+TECHNOLOGY STACK
+
+HTML5
+CSS3
+Vanilla JavaScript
+SVG
+Browser localStorage
+
+Development platform: Bolt.new
+AI assistance: ChatGPT
+Hosting provider: InfinityFree
+
+SUPPORTED LANGUAGES
+
+English
+Russian
+Kazakh
+
+MAIN FEATURES
+
+- Personal academic portfolio
+- Seven academic projects
+- Seven completed subjects
+- Technical skills and educational background
+- Three-language switching
+- Dark and light appearance themes
+- Three Imperial Eye energy states
+- Interactive simulated terminal
+- Project category filtering
+- Reduced-motion support
+- Local preference persistence
+- Contact and privacy information
+
+LIGHTHOUSE RESULTS
+
+Performance: 100/100
+Accessibility: 96/100
+Best Practices: 100/100
+SEO: 100/100
+
+Audit date: 6 December 2026
+Results observed in two initial Lighthouse runs.
+
+TEST CREDENTIALS
+
+Not applicable.
+The website does not require authentication.
+
+KNOWN LIMITATIONS
+
+1. Lighthouse identified insufficient colour contrast
+   affecting a language selection button.
+
+2. InfinityFree URL redirection was observed during
+   Lighthouse testing.
+
+3. Additional manual accessibility and cross-browser
+   verification remain recommended.
+
+4. Interface preferences are stored locally and do
+   not synchronize between devices.
+
+5. The terminal is a browser-based simulation.
+
+6. Project illustrations are decorative representations,
+   not actual application screenshots.
+
+7. Outstanding content and verification limitations
+   are documented in the academic report.
+
+DEMONSTRATION GUIDE
+
+1. Open the public HTTPS website.
+2. Explore the main portfolio sections.
+3. Switch between EN, RU and KZ.
+4. Switch between dark and light themes.
+5. Explore the three Imperial Eye energy states.
+6. Enter "help" in the interactive terminal.
+7. Explore the Project Archive and category filters.
+8. Test the reduced-motion control.
+9. Inspect the mobile layout.
+10. Review the privacy statement.
+
+No passwords or private access tokens are included.
+
+END OF DEMONSTRATION FILE
